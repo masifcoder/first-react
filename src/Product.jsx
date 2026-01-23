@@ -3,7 +3,7 @@ function Product(props) {
 
    // props.pese = 50;
 
-    // console.log(props);
+    console.log("product run");
 
     
 

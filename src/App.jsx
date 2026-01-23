@@ -1,59 +1,28 @@
-
-import kidImage from "./assets/Designer.jpeg";
+import { useState } from "react";
+import Lights from "./Lights";
+import ScoreCard from "./ScoreCard";
 import Product from "./Product";
-import {useState} from "react";
 
 
 function App() {
-  const [total, setTotal] = useState(0);
-
-
-  const data = [
-    {
-      name: "Logitech Keyboard",
-      price: 30
-    },
-    {
-      name: "Mouse",
-      price: 40
-    },
-    {
-      name: "Note pad",
-      price: 90
-    }
-  ]
-
-  const handleNotificaiton = (n1, n2) => {
-      console.log(n1 + n2)
-  }
-
-  // increment
-  const handleIncrement = () => {
-     if(total < 10) {
-      setTotal( total + 1 ) 
-     }
-  }
+  let [totalScore, setTotalScore] = useState(0);
+  
+  console.log("app run");
 
   return (
     <>
-      <h1 className="heading">hello App {total} </h1>
-      <h1>Score: {total}</h1>
-      <button onClick={handleIncrement}>increment</button>
-      <button onClick={ () => {setTotal(total - 1) } }>Decrement</button>
-      {/* <button onClick={ () => { handleNotificaiton(6, 7) } } >Notify</button> */}
-
-      <Product total={total} name="Glass" handleNotificaiton={handleNotificaiton} price={60} photo={kidImage} />
-      {/* <Product name="Keychan" price={10} photo={kidImage} /> */}
-
-      {/* {
-        data.map( (pro) => <Product name={pro.name} price={pro.price} />
-        )
-      } */}
-
+      <h1>Hello React</h1>
+      <div>
+        {/* <h2>Total Score: {totalScore}</h2> */}
+        {/* <button onClick={() => count++}>+</button> */}
+        <button onClick={ () => setTotalScore(totalScore + 1) }>1 Score</button>
+        <button onClick={() => setTotalScore(totalScore + 4)}>Chokaaa</button>
+        <button onClick={() => setTotalScore(totalScore + 6)}>Chakkaaa</button>
+        <hr />
+        <ScoreCard setTotalScore={setTotalScore} totalScore={totalScore} />
+      </div>
     </>
   )
-
 }
-
 
 export default App;
