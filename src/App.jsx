@@ -1,28 +1,45 @@
+
 import { useState } from "react";
-import Lights from "./Lights";
-import ScoreCard from "./ScoreCard";
-import Product from "./Product";
+import LoginForm from "./LoginForm";
+
 
 
 function App() {
-  let [totalScore, setTotalScore] = useState(0);
-  
-  console.log("app run");
 
-  return (
-    <>
-      <h1>Hello React</h1>
-      <div>
-        {/* <h2>Total Score: {totalScore}</h2> */}
-        {/* <button onClick={() => count++}>+</button> */}
-        <button onClick={ () => setTotalScore(totalScore + 1) }>1 Score</button>
-        <button onClick={() => setTotalScore(totalScore + 4)}>Chokaaa</button>
-        <button onClick={() => setTotalScore(totalScore + 6)}>Chakkaaa</button>
-        <hr />
-        <ScoreCard setTotalScore={setTotalScore} totalScore={totalScore} />
-      </div>
-    </>
-  )
+    const [text, setText] = useState("");
+    const [items, setItems] = useState([]);
+
+    const addItem = () => {
+        //console.log(text);
+        
+        let newAr = [...items, text];
+        setItems(newAr);
+    }
+
+    console.log("app rerun")
+    return (
+        <>
+            <h2>List Component</h2>
+            {/* <LoginForm /> */}
+            <input
+                type="text"
+                placeholder="write your item"
+                value={text}
+                onChange={(e) => setText(e.target.value)}
+            />
+            <button onClick={addItem}>Add Item</button>
+            <hr />
+
+            <ul>
+                {
+                    items.map( (item) => {
+                        return <li>{item}</li>
+                    } )
+                }
+            </ul>
+
+        </>
+    )
 }
 
 export default App;
